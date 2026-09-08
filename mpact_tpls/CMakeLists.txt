@@ -158,6 +158,7 @@ if(${PROJECT_NAME}_INSTALL_HDF5)
           --enable-symbols=yes
           --enable-build-mode=production
           --enable-unsupported
+          "CFLAGS=-Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types"
           CC=${MPI_ROOT}/bin/mpicc
           FC=${MPI_ROOT}/bin/mpifort
           CXX=${MPI_ROOT}/bin/mpicxx
@@ -222,14 +223,15 @@ if(${PROJECT_NAME}_INSTALL_PETSC)
             --with-blaslapack-dir=${CMAKE_INSTALL_PREFIX}/lapack-${LAPACK_VERSION}/lib64
             --with-x=0
             --with-batch=0
+            --download-make=1
             --download-hypre=1
             --download-metis=1
             --download-parmetis=1
             --download-superlu_dist=1
-            "--CFLAGS=-O3 -g"
+            "--CFLAGS=-O3 -g -Wno-error=implicit-function-declaration"
             "--FFLAGS=-O3 -g"
             "--CXXFLAGS=-O3 -g"
-        BUILD_COMMAND   make MAKE_NP=${${PROJECT_NAME}_BUILD_PARALLEL} PETSC_DIR=<SOURCE_DIR>
+        BUILD_COMMAND make MAKE_NP=${${PROJECT_NAME}_BUILD_PARALLEL} PETSC_DIR=<SOURCE_DIR>
         INSTALL_COMMAND make PETSC_DIR=<SOURCE_DIR> install
         LOG_CONFIGURE   ${LOG_VAL}
         LOG_BUILD       ${LOG_VAL}
